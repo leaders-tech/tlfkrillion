@@ -16,6 +16,8 @@ from backend.db.connection import utc_now_text
 
 PACK_V1 = Path(__file__).with_name("data") / "question_bank_v1.txt"
 PACK_V2 = PACK_V1.with_name("question_bank_v2.txt")
+PACK_V3 = PACK_V1.with_name("question_bank_v3.txt")
+PACK_V4 = PACK_V1.with_name("question_bank_v4.txt")
 MIN_ANSWERS = 15
 TIERS = ("plankton", "too_clever", "schooler", "rare", "deep_cut", "krillion")
 
@@ -100,6 +102,21 @@ def install_pack_v1(db: sqlite3.Connection) -> None:
 def install_pack_v2(db: sqlite3.Connection) -> None:
     """Broaden short prompts and add more geography and mathematics."""
     _install_pack(db, PACK_V2)
+
+
+def install_pack_v3(db: sqlite3.Connection) -> None:
+    """Install new prompts without changing existing or edited questions."""
+    _install_new_prompts(db, PACK_V3)
+
+
+def install_pack_v4(db: sqlite3.Connection) -> None:
+    """Add the 200 themed prompts without overwriting existing edits."""
+    _install_new_prompts(db, PACK_V4)
+
+
+def _install_new_prompts(db: sqlite3.Connection, path: Path) -> None:
+    existing = {row[0].strip().casefold() for row in db.execute("SELECT prompt FROM game_questions")}
+    _install_questions(db, (question for question in read_pack(path) if question["prompt"].casefold() not in existing))
 
 
 def expand_mars_answers(db: sqlite3.Connection) -> None:

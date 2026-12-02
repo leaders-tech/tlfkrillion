@@ -13,6 +13,7 @@
 
 - User application: Krillion-style solo and multiplayer game, including popup navigation and a player profile in `frontend/src/app/App.tsx` and `frontend/src/pages/ProfilePage.tsx`, Cairopixel typography, the coastal menu and room-code lobby in `frontend/src/pages/SurfaceMenu.tsx`, animated scenery in `frontend/src/pages/PixelScenery.tsx`, the default pixel krill sprite in `frontend/public/krill.png`, dives and ocean results in `frontend/src/pages/DiveScene.tsx`, seven timed prompts, rarity scoring, question editing and AI verification, player accounts, room WebSockets, and cookie-based auth and room resume.
 - Question bank: packs in `backend/db/data` cover 11 categories including Mathematics. Playable prompts require at least 15 distinct accepted answers. The editor can search the full bank with typo tolerance and filter by category. During play, clear typos match accepted answers for the current prompt.
+- Migration 013 adds 200 prompts across the 11 game categories, with familiar and obscure answers graded across all six rarity tiers.
 - Players can start a seven-prompt dive or an Endless solo dive. All results include an expandable rarity table for each prompt played.
 - Players can stop a classic solo dive and return to the lobby. Endless dives can be finished early to see their results.
 - Dive results reveal newly unlocked skins with their pixel sprites. The animation plays once per dive in a browser and honors reduced motion.
@@ -122,4 +123,3 @@
 - Where to look when a deploy fails: the deploy log on the dashboard, runtime logs at https://logs.tlfedu.tech, and
   read-only files (including the SQLite file) at https://files.tlfedu.tech.
 - Platform rules for Docker files: https://deploy.tlfedu.tech/guides/docker/agents and `docs/tlfpaas-autodeploy.md`.
-

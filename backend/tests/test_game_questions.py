@@ -17,7 +17,7 @@ from aiohttp import WSServerHandshakeError
 from backend.app_keys import GAME_ROOMS
 from backend.db.game_questions import get_random_questions, list_questions
 from backend.db.migrations import run_migrations
-from backend.db.question_pack import MIN_ANSWERS, PACK_V1, PACK_V2, read_pack
+from backend.db.question_pack import MIN_ANSWERS, PACK_V1, PACK_V2, PACK_V3, PACK_V4, TIERS, read_pack
 from backend.game.answer_match import find_answer
 from backend.game.routes import validate_question
 from backend.tests.conftest import login
@@ -93,6 +93,23 @@ def test_built_in_bank_has_valid_prompts_across_categories() -> None:
     assert next(answer["tier"] for answer in math if answer["answer"] == "Arakelov theory") == "krillion"
 
 
+def test_themed_expansion_has_new_playable_prompts_in_all_six_tiers() -> None:
+    older_prompts = {
+        question["prompt"].casefold()
+        for pack in (PACK_V1, PACK_V2, PACK_V3)
+        for question in read_pack(pack)
+    }
+    questions = list(read_pack(PACK_V4))
+    assert len(questions) == 200
+    assert len({question["category"] for question in questions}) == 11
+    for question in questions:
+        prompt, _, answers, _, _, _ = validate_question(question)
+        assert prompt.casefold() not in older_prompts
+        older_prompts.add(prompt.casefold())
+        assert len(answers) >= MIN_ANSWERS
+        assert {answer["tier"] for answer in answers} == set(TIERS)
+
+
 def test_question_pack_upgrade_keeps_saved_questions_and_aliases(tmp_path) -> None:
     migrations = PACK_V1.parents[2] / "migrations"
     old_migrations = tmp_path / "old_migrations"
@@ -128,7 +145,7 @@ def test_question_pack_upgrade_keeps_saved_questions_and_aliases(tmp_path) -> No
         assert "denamrk" in answers["Denmark"]["aliases"]
         assert "Nederland" in answers["Netherlands"]["aliases"]
         assert db.execute("SELECT category FROM game_questions WHERE id = 2").fetchone() == ("General",)
-        assert db.execute("SELECT COUNT(*) FROM game_questions").fetchone() == (138,)
+        assert db.execute("SELECT COUNT(*) FROM game_questions").fetchone() == (339,)
 
 
 @pytest.mark.asyncio

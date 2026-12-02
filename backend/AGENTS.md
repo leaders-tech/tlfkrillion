@@ -7,6 +7,7 @@
 - With every application feature request, update this file and the root `AGENTS.md` to identify remaining template parts and actual user application parts. Update `backend/db/AGENTS.md` too when database ownership changes.
 - User application: game question storage with per-question AI checking, admin question/player routes, OpenAI web-based checking and caching with rarity calibration, and in-memory solo and multiplayer rooms carried over authenticated `/ws` with paused timers during model checks.
 - Migrations 006 and 007 install the prompt packs in `db/data`. Playable prompts have at least 15 accepted answers. Use a new migration and pack file for future releases so admin edits survive restarts.
+- Migrations 012 and 013 add the proof-method prompt and 200 themed prompts without overwriting an existing prompt.
 - `game/rooms.py` runs classic and Endless dives. It sends the answer review only when a run finishes.
 - Room creation accepts an optional category, and only selects playable questions from it.
 - Online progression lives in `game/matchmaking.py`, `game/rewards.py`, and `db/progression.py`. Settlement is idempotent and commits Elo and skins together.
